@@ -16,7 +16,7 @@ interface NorthPoleHubProps {
 }
 
 const SANTA_QUOTES = [
-  'Ho Ho Ho! Every Star fragment you recover brings warmth back to our Workshop!',
+  'Ho Ho Ho! Every Star fragment you recover brings warmth back to our Workshocdp!',
   'Word from Tinsel is that a Frost Sprite named Boreal froze our Christmas Star...',
   'Tap all three elves around the village — Pip, Tinsel, and Jingle each have tips!',
   'Have you spotted my midnight plate of cookies near the workshop porch?',
@@ -240,11 +240,10 @@ export const NorthPoleHub: React.FC<NorthPoleHubProps> = ({
             <button
               onClick={handleShootingStarClick}
               title="Make a wish on the Aurora Comet!"
-              className={`group absolute right-6 top-6 z-20 flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold backdrop-blur transition cursor-pointer ${
-                save.foundEasterEggs.includes('shooting-star')
+              className={`group absolute right-6 top-6 z-20 flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold backdrop-blur transition cursor-pointer ${save.foundEasterEggs.includes('shooting-star')
                   ? 'border-[#FFD166] bg-[#FFD166]/20 text-[#FFD166]'
                   : 'border-[#8BE9FD]/40 bg-[#10143D]/70 text-[#8BE9FD] hover:scale-105'
-              }`}
+                }`}
             >
               <Sparkles className="h-4 w-4 text-[#FFD166]" />
               <span>Aurora Comet</span>
@@ -325,9 +324,8 @@ export const NorthPoleHub: React.FC<NorthPoleHubProps> = ({
                   title={`Talk to ${elf.name}`}
                 >
                   <div
-                    className={`rounded-full border-2 bg-[#10143D]/85 p-1 shadow-lg ${
-                      met ? 'border-[#FFD166]' : 'border-white/60'
-                    }`}
+                    className={`rounded-full border-2 bg-[#10143D]/85 p-1 shadow-lg ${met ? 'border-[#FFD166]' : 'border-white/60'
+                      }`}
                   >
                     <ElfArt className="h-10 w-10" hatColor={elf.hatColor} />
                   </div>
@@ -374,11 +372,10 @@ export const NorthPoleHub: React.FC<NorthPoleHubProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={toggleUnlockAllMode}
-              className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
-                save.unlockAllMode
+              className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${save.unlockAllMode
                   ? 'border-[#8BE9FD] bg-[#8BE9FD]/20 text-[#8BE9FD]'
                   : 'border-white/15 bg-white/5 text-white/75 hover:border-white/35'
-              }`}
+                }`}
               title="Toggle Free Play to access all 5 missions immediately"
             >
               {save.unlockAllMode ? <Unlock className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
@@ -404,13 +401,12 @@ export const NorthPoleHub: React.FC<NorthPoleHubProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.06 }}
                 whileHover={unlocked ? { y: -4 } : undefined}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border p-5 transition shadow-xl ${
-                  !unlocked
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border p-5 transition shadow-xl ${!unlocked
                     ? 'border-white/10 bg-[#10143D]/70 opacity-75'
                     : prog?.completed
-                    ? 'border-[#FFD166]/55 bg-gradient-to-br from-[#231659]/95 via-[#141c4a]/95 to-[#10143D]/95'
-                    : 'border-white/15 bg-gradient-to-br from-[#192056]/90 to-[#10143D]/95 hover:border-[#8BE9FD]/55'
-                }`}
+                      ? 'border-[#FFD166]/55 bg-gradient-to-br from-[#231659]/95 via-[#141c4a]/95 to-[#10143D]/95'
+                      : 'border-white/15 bg-gradient-to-br from-[#192056]/90 to-[#10143D]/95 hover:border-[#8BE9FD]/55'
+                  }`}
               >
                 <div className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${mission.accentGradient}`} />
 
@@ -479,11 +475,10 @@ export const NorthPoleHub: React.FC<NorthPoleHubProps> = ({
                         soundEngine.playClick();
                         onSelectMission(mission.id);
                       }}
-                      className={`flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold transition active:scale-95 cursor-pointer ${
-                        prog?.completed
+                      className={`flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold transition active:scale-95 cursor-pointer ${prog?.completed
                           ? 'border border-[#FFD166]/55 bg-[#FFD166]/15 text-[#FFD166] hover:bg-[#FFD166]/25'
                           : 'bg-gradient-to-r from-[#FF75B5] to-[#E63946] text-white shadow-lg shadow-[#E63946]/30 hover:brightness-110'
-                      }`}
+                        }`}
                     >
                       <Play className="h-4 w-4 fill-current" />
                       {prog?.completed ? 'Replay Mission' : 'Play Mission'}
